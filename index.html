@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardik Purbia</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    color: #fff;
+  }
+
+  /* Animated gradient background */
+  body {
+    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a6c, #b21f1f, #0f0c29);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Floating glowing orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.55;
+    animation: float 12s ease-in-out infinite;
+  }
+  .orb:nth-child(1) { width: 320px; height: 320px; background: #ff4ecd; top: 8%;  left: 10%; }
+  .orb:nth-child(2) { width: 280px; height: 280px; background: #4e9bff; bottom: 10%; right: 12%; animation-delay: -4s; }
+  .orb:nth-child(3) { width: 220px; height: 220px; background: #7cffcb; top: 55%; left: 45%; animation-delay: -8s; }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33%      { transform: translate(40px, -50px) scale(1.15); }
+    66%      { transform: translate(-40px, 30px) scale(0.9); }
+  }
+
+  /* Particle canvas */
+  #particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* Cursor glow */
+  .cursor-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 2;
+    transition: left 0.15s ease-out, top 0.15s ease-out;
+  }
+
+  /* Main content */
+  .container {
+    position: relative;
+    z-index: 3;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .hello {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 300;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeDown 1s ease 0.3s forwards;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 10vw, 7rem);
+    font-weight: 800;
+    margin: 10px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.3em;
+  }
+
+  .word { display: inline-flex; }
+
+  .letter {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(60px) rotateX(-90deg);
+    background: linear-gradient(135deg, #ffffff, #ffd1ff, #a5d8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: letterIn 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 18px rgba(255,255,255,0.35));
+  }
+  .letter:hover {
+    transform: translateY(-12px) scale(1.15);
+  }
+
+  @keyframes letterIn {
+    to { opacity: 1; transform: translateY(0) rotateX(0); }
+  }
+
+  .tagline {
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    font-weight: 300;
+    min-height: 2em;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.8s forwards;
+  }
+  .tagline .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    background: #fff;
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: blink 0.8s infinite;
+  }
+
+  .line {
+    width: 0;
+    height: 3px;
+    margin: 20px auto;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    animation: growLine 1.2s ease 1.4s forwards;
+  }
+
+  .btn {
+    margin-top: 30px;
+    padding: 14px 38px;
+    border: 1.5px solid rgba(255,255,255,0.6);
+    border-radius: 50px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 400;
+    letter-spacing: 2px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.08);
+    opacity: 0;
+    animation: fadeUp 1s ease 2.4s forwards;
+    transition: all 0.4s ease;
+  }
+  .btn:hover {
+    background: #fff;
+    color: #302b63;
+    box-shadow: 0 0 30px rgba(255,255,255,0.6);
+    transform: translateY(-4px);
+  }
+
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp   { from { opacity: 0; transform: translateY(30px); }  to { opacity: 1; transform: translateY(0); } }
+  @keyframes growLine { to { width: min(300px, 60vw); } }
+  @keyframes blink    { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+
+  <canvas id="particles"></canvas>
+  <div class="cursor-glow" id="glow"></div>
+
+  <div class="container">
+    <div class="hello">Hello, I'm</div>
+    <h1 id="name">Hardik Purbia</h1>
+    <div class="line"></div>
+    <div class="tagline"><span id="typing"></span><span class="cursor"></span></div>
+    <a href="#" class="btn">Coming Soon</a>
+  </div>
+
+<script>
+  // Split the name into animated letters
+  const nameEl = document.getElementById('name');
+  const text = nameEl.textContent.trim();
+  nameEl.innerHTML = '';
+  let i = 0;
+  text.split(' ').forEach(word => {
+    const w = document.createElement('span');
+    w.className = 'word';
+    word.split('').forEach(ch => {
+      const s = document.createElement('span');
+      s.className = 'letter';
+      s.textContent = ch;
+      s.style.animationDelay = (0.6 + i * 0.07) + 's';
+      w.appendChild(s);
+      i++;
+    });
+    nameEl.appendChild(w);
+  });
+
+  // Typing effect
+  const phrases = ['Welcome to my personal website', 'Developer • Creator • Learner', 'Something awesome is coming...'];
+  const typing = document.getElementById('typing');
+  let p = 0, c = 0, deleting = false;
+  function type() {
+    const current = phrases[p];
+    typing.textContent = current.substring(0, c);
+    if (!deleting && c < current.length) { c++; setTimeout(type, 70); }
+    else if (!deleting) { deleting = true; setTimeout(type, 1500); }
+    else if (c > 0) { c--; setTimeout(type, 35); }
+    else { deleting = false; p = (p + 1) % phrases.length; setTimeout(type, 400); }
+  }
+  setTimeout(type, 2200);
+
+  // Cursor glow
+  const glow = document.getElementById('glow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+
+  // Particle network
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, dots = [];
+  function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+  resize();
+  addEventListener('resize', resize);
+
+  for (let n = 0; n < 70; n++) {
+    dots.push({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6,
+      r: Math.random() * 2 + 0.5
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    dots.forEach((d, a) => {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0 || d.x > W) d.vx *= -1;
+      if (d.y < 0 || d.y > H) d.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.8)';
+      ctx.fill();
+      for (let b = a + 1; b < dots.length; b++) {
+        const dx = d.x - dots[b].x, dy = d.y - dots[b].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 120) {
+          ctx.strokeStyle = `rgba(255,255,255,${0.15 * (1 - dist / 120)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(dots[b].x, dots[b].y);
+          ctx.stroke();
+        }
+      }
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>
+</body>
+</html>
